@@ -15,14 +15,14 @@ const ExperienceSection = () => {
       company: "Edunet Foundation",
       date: "May 2025 - June 2025",
       description: "Focused on core AI/ML development, building machine learning models and implementing AI solutions for real-world problems.",
-      skills: ["Machine Learning", "Python", "TensorFlow", "Data Analysis"],
+      skills: ["Machine Learning", "Python", "TensorFlow", "Model training"],
     },
     {
       title: "Intern Django Developer",
       company: "Top Notch Software Solutions",
       date: "June 2024 - July 2024",
       description: "Engineered a comprehensive Library Management System using Django framework. Implemented user authentication, book inventory management, and automated borrowing workflows.",
-      skills: ["Django", "Python", "PostgreSQL", "REST APIs"],
+      skills: ["Django", "Python", "SQLite", "Web Development"],
     },
   ];
 
@@ -35,9 +35,6 @@ const ExperienceSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-            Experience
-          </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
             Professional <span className="gradient-text">Journey</span>
           </h2>

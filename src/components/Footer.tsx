@@ -22,7 +22,7 @@ const Footer = () => {
               Chandaka Mohan
             </motion.span>
             <p className="text-sm text-muted-foreground flex items-center justify-center md:justify-start gap-1">
-              Built with <Heart size={14} className="text-primary" /> using React & Tailwind
+              {/* <Heart size={14} className="text-primary" />  */}
             </p>
           </div>
 

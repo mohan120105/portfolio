@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Mail, Send, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -9,15 +10,59 @@ const ContactSection = () => {
     email: "",
     message: "",
   });
+  const [isSending, setIsSending] = useState(false);
+  const formRef = useRef<HTMLFormElement | null>(null);
   const { toast } = useToast();
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message sent!",
-      description: "Thanks for reaching out. I'll get back to you soon.",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    if (isSending) return;
+
+    const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID as string;
+    const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string;
+    const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY as string;
+
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      toast({
+        title: "Email not configured",
+        description: "Missing EmailJS keys. Please set VITE_EMAILJS_* env vars.",
+      });
+      return;
+    }
+
+    try {
+      setIsSending(true);
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          // Common EmailJS param names (send both to be template-agnostic)
+          from_name: formData.name,
+          user_name: formData.name,
+          reply_to: formData.email,
+          user_email: formData.email,
+          message: formData.message,
+          message_html: formData.message,
+          subject: `Portfolio Contact — ${formData.name}`,
+        },
+        {
+          publicKey: PUBLIC_KEY,
+        }
+      );
+
+      toast({
+        title: "Message sent!",
+        description: "Thanks for reaching out. I'll get back to you soon.",
+      });
+      setFormData({ name: "", email: "", message: "" });
+    } catch (err) {
+      toast({
+        title: "Sending failed",
+        description: "Please try again or email me directly.",
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -30,7 +75,7 @@ const ContactSection = () => {
           className="text-center mb-12"
         >
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-            Contact
+            
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
             Let's Build Something
@@ -87,6 +132,7 @@ const ContactSection = () => {
             viewport={{ once: true }}
             onSubmit={handleSubmit}
             className="md:col-span-3 glass-card p-6 rounded-2xl"
+            ref={formRef}
           >
             <div className="space-y-4">
               <div>
@@ -138,9 +184,12 @@ const ContactSection = () => {
                 type="submit"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
-                className="w-full glass-button-primary rounded-xl flex items-center justify-center gap-2"
+                disabled={isSending}
+                className={`w-full glass-button-primary rounded-xl flex items-center justify-center gap-2 ${
+                  isSending ? "opacity-70 cursor-not-allowed" : ""
+                }`}
               >
-                Send Message
+                {isSending ? "Sending..." : "Send Message"}
                 <Send size={16} />
               </motion.button>
             </div>

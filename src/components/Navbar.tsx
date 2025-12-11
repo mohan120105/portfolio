@@ -13,6 +13,7 @@ const Navbar = () => {
     { label: "Research", href: "#research" },
     { label: "Experience", href: "#experience" },
     { label: "Contact", href: "#contact" },
+    { label: "Resume", href: "/resume.pdf" },
   ];
 
   useEffect(() => {

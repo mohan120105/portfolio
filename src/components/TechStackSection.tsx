@@ -43,11 +43,8 @@ const TechStackSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-            Tech Stack
-          </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-            Technical <span className="gradient-text">Arsenal</span>
+            Technical <span className="gradient-text">Skills</span>
           </h2>
         </motion.div>
 

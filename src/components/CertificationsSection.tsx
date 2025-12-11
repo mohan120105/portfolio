@@ -4,28 +4,16 @@ import { Award } from "lucide-react";
 const CertificationsSection = () => {
   const certifications = [
     {
-      title: "Certification 1",
-      image: "/placeholder.svg",
+      title: "Deep Learning",
+      image: "/certificates/Deep Learning.jpg",
     },
     {
-      title: "Certification 2",
-      image: "/placeholder.svg",
+      title: "Natural Language Processing",
+      image: "/certificates/Natural Language Processing.jpg",
     },
     {
-      title: "Certification 3",
-      image: "/placeholder.svg",
-    },
-    {
-      title: "Certification 4",
-      image: "/placeholder.svg",
-    },
-    {
-      title: "Certification 5",
-      image: "/placeholder.svg",
-    },
-    {
-      title: "Certification 6",
-      image: "/placeholder.svg",
+      title: "Python for Data Science",
+      image: "/certificates/Python for Data Science.jpg",
     },
   ];
 
@@ -39,7 +27,7 @@ const CertificationsSection = () => {
           className="text-center mb-12"
         >
           <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-            Achievements
+            
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
             <span className="gradient-text">Certifications</span>
@@ -48,14 +36,17 @@ const CertificationsSection = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {certifications.map((cert, index) => (
-            <motion.div
+            <motion.a
               key={cert.title}
+              href={cert.image}
+              target="_blank"
+              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ scale: 1.02 }}
-              className="glass-card p-4 rounded-2xl group cursor-pointer overflow-hidden"
+              className="glass-card p-4 rounded-2xl group cursor-pointer overflow-hidden block"
             >
               {/* Certificate Image */}
               <div className="relative mb-4 rounded-xl overflow-hidden bg-muted/30 aspect-[4/3]">
@@ -79,7 +70,7 @@ const CertificationsSection = () => {
                   {cert.title}
                 </h3>
               </div>
-            </motion.div>
+            </motion.a>
           ))}
         </div>
       </div>

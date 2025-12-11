@@ -10,7 +10,7 @@ const ProjectsSection = () => {
       icon: Sparkles,
       metric: "80%",
       metricLabel: "Hallucination Reduction",
-      link: "#",
+      link: "https://github.com/mohan120105/llm-paper-analyzer",
     },
     {
       title: "Efficient LLM Fine-Tuning",
@@ -19,15 +19,15 @@ const ProjectsSection = () => {
       icon: Cpu,
       metric: "75%",
       metricLabel: "VRAM Reduction",
-      link: "#",
+      link: "https://github.com/mohan120105/gemma-finetune-code-explainer",
     },
     {
       title: "Multimodal Shopping Assistant",
-      description: "Developed a RAG-based assistant using Google Gemini Pro Vision that analyzes product images to answer user queries via a Streamlit interface.",
-      tags: ["Python", "Streamlit", "Gemini Pro Vision", "LangChain"],
+      description: "Developed a RAG-based assistant using Google Gemini Vision that searches products based on description via a Streamlit interface.",
+      tags: ["Python", "FAISS ", "Gemini", "LangChain"],
       icon: ShoppingBag,
       metric: "Multimodal",
-      metricLabel: "Image-based Q&A",
+      metricLabel: "Text based image search ",
       link: "https://github.com/mohan120105/multimodal-shopping-assistant",
     },
   ];
@@ -41,9 +41,6 @@ const ProjectsSection = () => {
           viewport={{ once: true }}
           className="text-center mb-12"
         >
-          <span className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block">
-            Featured Work
-          </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
             Featured <span className="gradient-text">Projects</span>
           </h2>

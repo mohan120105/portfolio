@@ -22,14 +22,7 @@ const AboutSection = () => {
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-br from-primary/10 to-transparent rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
           
           <div className="relative z-10">
-            <motion.span
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="text-primary text-sm font-medium tracking-wider uppercase mb-4 block"
-            >
-              About Me
-            </motion.span>
+            {/* Removed small heading to avoid repetition */}
             
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
               About <span className="gradient-text">Me</span>
