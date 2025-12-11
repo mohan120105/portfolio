@@ -1,12 +1,26 @@
 import { motion } from "framer-motion";
-import { Briefcase, Calendar, Building2 } from "lucide-react";
+import { Calendar, Building2 } from "lucide-react";
 
 const ExperienceSection = () => {
   const experiences = [
     {
+      title: "Gen AI Intern",
+      company: "Brain O Vision",
+      date: "Dec 2025 - March 2026 (Present)",
+      description: "Working on Generative AI solutions, developing cutting-edge AI applications and exploring the latest advancements in the field.",
+      skills: ["Generative AI", "LLMs", "Python", "RAG"],
+    },
+    {
+      title: "AI & ML Intern",
+      company: "Edunet Foundation",
+      date: "May 2025 - June 2025",
+      description: "Focused on core AI/ML development, building machine learning models and implementing AI solutions for real-world problems.",
+      skills: ["Machine Learning", "Python", "TensorFlow", "Data Analysis"],
+    },
+    {
       title: "Intern Django Developer",
       company: "Top Notch Software Solutions",
-      date: "June 2024",
+      date: "June 2024 - July 2024",
       description: "Engineered a comprehensive Library Management System using Django framework. Implemented user authentication, book inventory management, and automated borrowing workflows.",
       skills: ["Django", "Python", "PostgreSQL", "REST APIs"],
     },
@@ -25,7 +39,7 @@ const ExperienceSection = () => {
             Experience
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-            Professional Journey
+            Professional <span className="gradient-text">Journey</span>
           </h2>
         </motion.div>
 
@@ -36,12 +50,14 @@ const ExperienceSection = () => {
 
           {experiences.map((exp, index) => (
             <motion.div
-              key={exp.title}
+              key={exp.title + exp.company}
               initial={{ opacity: 0, x: index % 2 === 0 ? -30 : 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.2 }}
-              className="relative flex items-start gap-6 mb-8"
+              className={`relative flex items-start gap-6 mb-8 ${
+                index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+              }`}
             >
               {/* Timeline node */}
               <div className="absolute left-8 md:left-1/2 transform -translate-x-1/2 z-10">
@@ -52,7 +68,9 @@ const ExperienceSection = () => {
               </div>
 
               {/* Card */}
-              <div className="ml-16 md:ml-0 md:w-[calc(50%-2rem)] md:odd:ml-auto glass-card p-6 rounded-2xl">
+              <div className={`ml-16 md:ml-0 md:w-[calc(50%-2rem)] glass-card p-6 rounded-2xl ${
+                index % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'
+              }`}>
                 {/* Date badge */}
                 <div className="flex items-center gap-2 mb-3">
                   <Calendar size={14} className="text-primary" />

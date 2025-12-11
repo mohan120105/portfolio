@@ -32,8 +32,7 @@ const AboutSection = () => {
             </motion.span>
             
             <h2 className="text-3xl md:text-4xl font-bold mb-6 text-foreground">
-              Turning Data Into
-              <span className="gradient-text"> Decisions</span>
+              About <span className="gradient-text">Me</span>
             </h2>
             
             <p className="text-muted-foreground text-lg leading-relaxed mb-8">

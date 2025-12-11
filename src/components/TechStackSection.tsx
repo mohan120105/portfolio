@@ -47,7 +47,7 @@ const TechStackSection = () => {
             Tech Stack
           </span>
           <h2 className="text-3xl md:text-4xl font-bold text-foreground">
-            Tools I Work With
+            Technical <span className="gradient-text">Arsenal</span>
           </h2>
         </motion.div>
 
