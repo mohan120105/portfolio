@@ -127,7 +127,7 @@ const HeroSection = () => {
               </motion.a>
               
               <motion.a
-                href="mailto:mohanchandaka2005@gmail.com"
+                href="#contact"
                 whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 className="px-8 py-4 bg-white/5 border border-white/10 text-white font-medium rounded-2xl hover:bg-white/10 backdrop-blur-sm transition-all"
